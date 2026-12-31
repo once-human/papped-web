@@ -39,8 +39,28 @@ footer span { margin-right: auto; }
 
 .page { max-width: 760px; padding: 48px var(--edge) 96px; } .page h1 { font-size: clamp(2.8rem, 9vw, 5rem); margin: 48px 0 24px; } .page h2 { font-size: 1.7rem; letter-spacing: -.025em; line-height: 1.15; margin: 40px 0 8px; } .page p { max-width: 62ch; font-weight: 400; } .page p + p { margin-top: 12px; }
 
+/* The invite somebody opens from a chat. */
+[hidden] { display: none !important; }
+.invite { min-height: calc(100svh - 100px); max-width: 1040px; margin: auto; padding: 24px var(--edge) 40px; display: grid; justify-items: center; align-content: start; gap: 30px; }
+.invite .name { font-weight: 600; font-size: 3.4rem; letter-spacing: -.075em; line-height: 1; color: var(--red); text-decoration: none; }
+.polaroid { width: 212px; padding: 12px 12px 0; background: var(--card); box-shadow: 0 1px 2px #0005, 0 16px 34px #0003; rotate: -2.4deg; text-align: center; color: var(--ink); }
+.polaroid .pen { color: inherit; padding: 9px 2px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.polaroid .letter { display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 0; font-size: 11rem; line-height: 1; background: var(--yellow); }
+.words { width: 100%; max-width: 430px; } .words > * + * { margin-top: 14px; }
+.words h1 { font-size: clamp(2.7rem, 11vw, 4.4rem); overflow-wrap: anywhere; }
+.button { display: grid; place-items: center; min-height: 58px; padding: 8px 24px; border: 1.5px solid var(--ink); border-radius: 99px; background: var(--ink); color: var(--paper); text-decoration: none; transition: scale .25s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }
+.button.plain { background: none; color: var(--ink); } .button:active { scale: .97; opacity: .85; }
+.words p:not(.small) { margin-bottom: 26px; }
+.small { font-size: 1rem; color: var(--soft); }
+/* Until the App Store link is in add.html, the page says it's coming. */
+.again, [href="index.html"] ~ .soon { display: block; } .soon, [href="index.html"] ~ .again { display: none; }
+@media (min-width: 761px) { .invite { grid-template-columns: auto 1fr; align-content: center; align-items: center; column-gap: clamp(48px, 8vw, 110px); } .invite .name { grid-column: 1 / -1; justify-self: start; } .polaroid { width: 300px; } .polaroid .letter { font-size: 16rem; } }
+
 @media (max-width: 760px) { .split { grid-template-columns: 1fr; } .print, .print:nth-child(odd) { justify-self: center; order: -1; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) { .print, h2 { animation: arrive both linear; animation-timeline: view(); animation-range: entry 0% entry 70%; } }
+  .polaroid { animation: land .8s cubic-bezier(.2, 1.25, .4, 1) both; } .letter { animation: develop 1.4s .35s ease-out both; }
+  @keyframes land { from { opacity: 0; translate: 0 -60px; rotate: 7deg; } }
+  @keyframes develop { from { color: transparent; filter: brightness(.45) saturate(.3); } }
   @keyframes arrive { from { opacity: 0; translate: 0 46px; filter: brightness(1.3); } }
 }
